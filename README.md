@@ -213,14 +213,24 @@ dotnet ef database update --project TechXpress.Data --startup-project TechXpress
 
 ## Team
 
-- Mohamed Ehab Sayed
-- Eslam Bahaa Gouda
-- Abdullah Saleh Mohamed
-- Mohamed Mahmoud Abdelrhman
+<div align="center">
 
-**Trainer:** Eng. Eyad Ali
+### Development Team
 
-**Organization:** YAT Learning Centers
+| Team Member | Role |
+|:--|:--|
+| **Mohamed Ehab Sayed** | Full-Stack Developer |
+| **Eslam Bahaa Gouda** | Full-Stack Developer |
+| **Abdullah Saleh Mohamed** | Full-Stack Developer |
+| **Mohamed Mahmoud Abdelrhman** | Full-Stack Developer |
+
+### Supervision
+
+| Trainer | Organization |
+|:--|:--|
+| **Eng. Eyad Ali** | **YAT Learning Centers** |
+
+</div>
 
 ## License
 
