@@ -61,7 +61,7 @@ TechXpress is a sophisticated e-commerce platform built with ASP.NET Core MVC (.
 ### Technology Stack
 
 - **Backend**
-- ASP.NET Core MVC (.NET 8.0)
+- ASP.NET Core MVC (.NET 10.0)
 - Entity Framework Core
 - SQL Server
 - Identity Framework
@@ -102,7 +102,7 @@ TechXpress/
 
 ### Prerequisites
 
-- .NET 8.0 SDK
+- .NET 10.0 SDK
 - SQL Server
 - Visual Studio 2022/VS Code
 - Node.js (for frontend tools)
