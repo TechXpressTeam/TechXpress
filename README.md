@@ -1,203 +1,227 @@
-# TechXpress - E-Commerce Platform
+# TechXpress
 
-## 🌟 Overview
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-512BD4?logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
+![Entity Framework](https://img.shields.io/badge/Entity_Framework_Core-9.0.3-512BD4)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
+![License](https://img.shields.io/badge/license-Not_Specified-lightgrey)
 
-TechXpress is a sophisticated e-commerce platform built with ASP.NET Core MVC (.NET 8.0), offering a modern shopping experience for technology and electronics products with AI-powered features.
+TechXpress is a full-featured e-commerce platform for technology and electronics products, built with ASP.NET Core MVC and Entity Framework Core.
 
-## 🚀 Core Features
+## Features
 
-### 💻 Customer Features
+### Storefront
 
-- **Product Management**
-- Advanced product search and filtering 
-- Category-based navigation
-- Product specifications
-- Rating and review system
-- Product image galleries
-- Related products suggestions
-- **Shopping Experience**
-- Secure shopping cart
-- Wishlist functionality
-- Real-time stock updates
-- Multiple payment methods
-- Order tracking
-- Email notifications
-- **User Account**
-- Profile management
-- Address book
-- Order history
-- Review management
-- Secure authentication
+- Browse products and categories
+- Search and filter products
+- Product details, specifications, ratings, and reviews
+- Shopping cart and wishlist
+- Checkout and Stripe payment integration
+- Order tracking and order history
+- User profile and account management
+- ASP.NET Core Identity authentication
 
-### 👨‍💼 Admin Features
+### Administration
 
-- **Dashboard**
-- Sales analytics
-- Customer insights
-- Inventory tracking
-- Performance metrics
-- **Product Management**
-- Product CRUD operations
-- Category management
-- Inventory control
-- Price management
-- Image handling
-- **Order Management**
-- Order processing
-- Status updates
-- Payment tracking
-- Shipping integration
+- Sales and customer dashboard
+- Product and category CRUD operations
+- Inventory and price management
+- Order processing and status updates
+- Product image management
+- Analytics and reporting
 
-### 🤖 AI Features
+### AI and Integrations
 
-- AI-powered product descriptions
-- Customer sentiment analysis
-- Personalized promotions
-- Inventory predictions
-- Smart chatbot assistant
+- AI-powered commerce assistance
+- SMTP email notifications
+- Stripe payment processing
+- DataTables, Bootstrap, jQuery, AJAX, and reporting tools
 
-## 🛠️ Technical Architecture
+## Technology Stack
 
-### Technology Stack
+| Area | Technology |
+| --- | --- |
+| Backend | ASP.NET Core MVC, C#, .NET 8 |
+| Data | Entity Framework Core 9, SQL Server |
+| Authentication | ASP.NET Core Identity |
+| Frontend | HTML, CSS, Bootstrap 5, JavaScript, jQuery |
+| Payments | Stripe.NET |
+| Tables | DataTables, X.PagedList |
 
-- **Backend**
-- ASP.NET Core MVC (.NET 10.0)
-- Entity Framework Core
-- SQL Server
-- Identity Framework
-- **Frontend**
-- Bootstrap 5
-- jQuery
-- JavaScript
-- AJAX
-- Font Awesome
-- **Additional Tools**
-- Stripe Payment Integration
-- Toastr Notifications
-- CKEditor
-- DataTables
+## Architecture
 
-### Project Structure
-
-```javascript
+```text
 TechXpress/
-├── TechXpress.Data/           # Data Layer
-│   ├── Models/                # Entity Models
-│   ├── Repositories/          # Data Access
-│   └── UnitOfWork/           # Transaction Management
-├── TechXpress.Services/       # Business Layer
-│   ├── CartItemsService/      # Shopping Cart Logic
-│   ├── OrdersService/         # Order Processing
-│   ├── ProductsService/       # Product Management
-│   └── CustomersService/      # Customer Management
-└── TechXpress.Web/           # Presentation Layer
-    ├── Areas/                 # Feature Areas
-    │   └── Admin/            # Admin Dashboard
-    ├── Controllers/          # Request Handling
-    ├── Views/                # UI Templates
-    └── wwwroot/             # Static Files
+├── TechXpress.Data/                 # Entities, DbContext, repositories, migrations
+│   ├── Models/
+│   ├── Repositories/
+│   ├── UnitOfWork/
+│   └── Migrations/
+├── TechXpress.Services/             # Business and integration services
+│   ├── CartItemsService/
+│   ├── CategoriesService/
+│   ├── CustomersService/
+│   ├── OrdersService/
+│   ├── Payment/
+│   ├── ProductsService/
+│   ├── ReviewsService/
+│   └── ShoppingCartsService/
+├── TechXpress.Web/                  # MVC web application
+│   ├── Areas/Admin/                 # Administration area
+│   ├── Controllers/
+│   ├── Views/
+│   ├── ViewModels/
+│   ├── Services/
+│   ├── Models/
+│   ├── Middleware/
+│   ├── Filters/
+│   └── wwwroot/
+└── TechXpress.sln
 ```
 
-## 🚀 Getting Started
+## Prerequisites
 
-### Prerequisites
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- SQL Server or SQL Server LocalDB
+- Visual Studio 2022 or Visual Studio Code
+- A Stripe account for payment testing
+- An SMTP account for email notifications
 
-- .NET 10.0 SDK
-- SQL Server
-- Visual Studio 2022/VS Code
-- Node.js (for frontend tools)
+## Getting Started
 
-### Installation
-
-1. Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/TechXpressTeam/TechXpress.git
+cd TechXpress
 ```
 
-2. Update database connection in `appsettings.json`
-3. Apply migrations
+### 2. Configure SQL Server
+
+The default development connection uses SQL Server LocalDB:
+
+```json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=TechXpressDB;Trusted_Connection=True;TrustServerCertificate=True;"
+}
+```
+
+Update `TechXpress.Web/appsettings.json` or, preferably, use user secrets:
 
 ```bash
-dotnet ef database update
+cd TechXpress.Web
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_CONNECTION_STRING"
 ```
 
-4. Run the application
+### 3. Configure services
+
+Set private values locally rather than committing credentials:
 
 ```bash
-dotnet run
+dotnet user-secrets set "AI:ApiKey" "YOUR_AI_API_KEY"
+dotnet user-secrets set "Stripe:SecretKey" "YOUR_STRIPE_SECRET_KEY"
+dotnet user-secrets set "Stripe:PublishableKey" "YOUR_STRIPE_PUBLISHABLE_KEY"
+dotnet user-secrets set "EmailSettings:Username" "YOUR_SMTP_USERNAME"
+dotnet user-secrets set "EmailSettings:FromAddress" "YOUR_FROM_ADDRESS"
+dotnet user-secrets set "AdminSetup:Email" "YOUR_ADMIN_EMAIL"
 ```
 
-## 🔒 Security Features
+The application loads `appsettings.json` and supports configuration overrides through .NET user secrets or environment variables.
 
-- HTTPS enforcement
-- CSRF protection
-- SQL injection prevention
-- Password hashing
-- Role-based authorization
-- Two-factor authentication
+### 4. Create the database
 
-## 📱 Responsive Design
+Install the EF Core CLI if needed:
 
-- Mobile-first approach
-- Responsive navigation
-- Touch-friendly interfaces
-- Optimized images
-- Flexible layouts
+```bash
+dotnet tool install --global dotnet-ef
+```
 
-## 🎨 UI Features
+From the repository root, apply migrations:
 
-- Dark/Light mode
-- Toast notifications
-- Loading indicators
-- Image zoom
-- Rating stars
-- Form validation
+```bash
+dotnet ef database update --project TechXpress.Data --startup-project TechXpress.Web
+```
 
-## 📈 Analytics & Reporting
+### 5. Run the application
 
-- Sales reports
-- Inventory analytics
-- Customer behavior tracking
-- Performance metrics
-- Export functionality
+```bash
+dotnet run --project TechXpress.Web
+```
 
-## 🔧 Configuration
+Open the HTTPS URL shown in the terminal. The default route opens the storefront, while the administration area is available through the configured Admin routes.
 
-Key files:
+## Configuration
 
-- `appsettings.json`: Application settings
-- `Program.cs`: Startup configuration
-- `_Layout.cshtml`: Main template
+| Setting | Purpose |
+| --- | --- |
+| `ConnectionStrings:DefaultConnection` | SQL Server database connection |
+| `AI:ApiKey` | AI commerce assistant API key |
+| `Stripe:SecretKey` | Stripe server-side secret key |
+| `Stripe:PublishableKey` | Stripe client-side publishable key |
+| `EmailSettings:*` | SMTP email settings |
+| `AdminSetup:Email` | Initial administrator account setup |
 
-Set private credentials locally with .NET user-secrets or environment variables instead of committing them. Supported environment variable names include `AI__ApiKey`, `Stripe__SecretKey`, `Stripe__PublishableKey`, `EmailSettings__FromAddress`, `EmailSettings__Username`, and `EmailSettings__Password`.
+> Never commit real API keys, SMTP passwords, or Stripe secrets. Add environment-specific credentials with user secrets or environment variables.
 
-## 👥 Team
+## Development
 
-**Team Members:**
+Build the solution:
+
+```bash
+dotnet build TechXpress.sln
+```
+
+Run the web project:
+
+```bash
+dotnet run --project TechXpress.Web
+```
+
+Create a new migration:
+
+```bash
+dotnet ef migrations add MIGRATION_NAME --project TechXpress.Data --startup-project TechXpress.Web
+```
+
+Update the database:
+
+```bash
+dotnet ef database update --project TechXpress.Data --startup-project TechXpress.Web
+```
+
+## Security
+
+- ASP.NET Core Identity with role-based authorization
+- Password strength requirements
+- Unique email validation
+- HTTPS redirection
+- Exception handling and HSTS outside development
+- Stripe secret keys configured separately from source code
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch:
+
+   ```bash
+   git checkout -b feature/your-feature
+   ```
+
+3. Commit and push your changes.
+4. Open a pull request with a clear description and testing steps.
+
+## Team
 
 - Mohamed Ehab Sayed
 - Eslam Bahaa Gouda
 - Abdullah Saleh Mohamed
 - Mohamed Mahmoud Abdelrhman
 
- 
- **Trainer:** 
- 
-ENG: Eyad Ali
+**Trainer:** Eng. Eyad Ali
 
+**Organization:** YAT Learning Centers
 
-**Company:** 
+## License
 
-YAT Learning Centers
-
-## 📞 Contact
-
-For support or inquiries:
-
-- Email: ma644064@gmail.com
-- Phone: 01552407909
-
----
-
-Built with ❤️ by Mohamed Ehab Sayed, Eslam Bahaa Gouda & Abdullah Saleh Mohamed  & Mohamed Mahmoud Abdelrhman— YAT Learning Centers
+No license has been specified for this repository. All rights are reserved by the project owners unless a license is added.
