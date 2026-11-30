@@ -228,7 +228,7 @@ dotnet ef database update --project TechXpress.Data --startup-project TechXpress
 
 | Trainer | Organization |
 |:--|:--|
-| **Eng. Eyad Ali** | **YAT Learning Centers** |
+| **Eng. Ayed Ali** | **YAT Learning Centers** |
 
 </div>
 
