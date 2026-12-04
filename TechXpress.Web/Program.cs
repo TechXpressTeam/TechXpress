@@ -42,6 +42,13 @@ namespace TechXpress.Web
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(30);
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+            });
 
             // Configure the DbContext with migrations assembly
             builder.Services.AddDbContext<TechXpressDbContext>(options =>
@@ -135,6 +142,7 @@ namespace TechXpress.Web
             app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseRouting();
+            app.UseSession();
             app.UseAuthentication();
             app.UseAuthorization();
 
@@ -162,3 +170,5 @@ namespace TechXpress.Web
         }
     }
 }
+
+

@@ -5,6 +5,8 @@
 @inject UserManager<ApplicationUser> UserManager
 @{
     var isDarkMode = Context.Request.Cookies["theme"] == "dark";
+    //mohamed mahmoud
+
 }
 <html lang="en" data-theme="@(isDarkMode ? "dark" : "light")">
 <head>
@@ -413,6 +415,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="~/css/customer-auth.css" asp-append-version="true" />
 </head>
 <body>
     <!-- Theme Toggle Button -->

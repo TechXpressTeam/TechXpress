@@ -1,4 +1,4 @@
-﻿@using TechXpress.Data.Models
+@using TechXpress.Data.Models
 @using TechXpress.Web.Extensions
 @model IEnumerable<TechXpress.Data.Models.Order>
 @{
@@ -117,7 +117,7 @@
                                     <td>
                                         @order.OrderDetails.Sum(od => od.Quantity) item@(order.OrderDetails.Sum(od => od.Quantity) != 1 ? "s" : "")
                                     </td>
-                                    <td class="fw-bold">@order.TotalAmount.ToString("C")</td>
+                                    <td class="fw-bold">@order.TotalAmount.ToCurrencyString()</td>
                                     <td class="pe-4 text-end">
                                         <div class="d-flex justify-content-end gap-2">
                                             <a href="@Url.Action("Details", new { id = order.Id })"

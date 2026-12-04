@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
@@ -35,6 +35,8 @@ namespace TechXpress.Web.Controllers
         private readonly IStripeService _stripeService;
 
         private const string SessionCartIdKey = "CartId";
+        private const decimal FreeShippingThreshold = 2500m;
+        private const decimal StandardShippingFee = 299.50m;
 
         public CartController(
             IShoppingCartService cartService,
@@ -86,7 +88,7 @@ namespace TechXpress.Web.Controllers
                             Price = item.Product?.Price ?? 0m,
                             StockQuantity = item.Product?.StockQuantity ?? 0
                         },
-                        TotalPrice = (int)((item.Product?.Price ?? 0m) * item.Quantity)
+                        TotalPrice = (item.Product?.Price ?? 0m) * item.Quantity
                     }).ToList(),
                     Subtotal = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity),
                     Tax = 0m, // Will be calculated
@@ -96,7 +98,7 @@ namespace TechXpress.Web.Controllers
 
                 // Calculate order totals
                 cartViewModel.Tax = cartViewModel.Subtotal * 0.1m; // Example 10% tax
-                cartViewModel.Shipping = cartViewModel.Subtotal > 50 ? 0m : 5.99m; // Free shipping over $50
+                cartViewModel.Shipping = cartViewModel.Subtotal > FreeShippingThreshold ? 0m : StandardShippingFee; // Free shipping over 2,500 EGP
                 cartViewModel.Total = cartViewModel.Subtotal + cartViewModel.Tax + cartViewModel.Shipping;
 
                 //ViewBag.CartItemCount
@@ -384,11 +386,11 @@ namespace TechXpress.Web.Controllers
                                 ImageUrl = item.Product?.ImageUrl,
                                 Price = item.Product?.Price ?? 0m
                             },
-                            TotalPrice = (int)((item.Product?.Price ?? 0m) * item.Quantity)
+                            TotalPrice = (item.Product?.Price ?? 0m) * item.Quantity
                         }).ToList(),
                         Subtotal = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity),
                         Tax = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity) * 0.1m, // 10% tax
-                        Shipping = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity) > 50 ? 0m : 5.99m, // Free shipping over $50
+                        Shipping = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity) > FreeShippingThreshold ? 0m : StandardShippingFee, // Free shipping over 2,500 EGP
                         Total = 0m // Calculated below
                     },
                     ShippingAddress = shippingAddress,
@@ -432,7 +434,7 @@ namespace TechXpress.Web.Controllers
 
             decimal subtotal = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity);
             decimal tax = subtotal * 0.1m;
-            decimal shipping = subtotal > 50 ? 0m : 5.99m;
+            decimal shipping = subtotal > FreeShippingThreshold ? 0m : StandardShippingFee;
             decimal totalAmount = subtotal + tax + shipping;
 
             if (!ModelState.IsValid)
@@ -450,7 +452,7 @@ namespace TechXpress.Web.Controllers
                             Name = item.Product?.Name,
                             Price = item.Product?.Price ?? 0m
                         },
-                        TotalPrice = (int)((item.Product?.Price ?? 0m) * item.Quantity)
+                        TotalPrice = (item.Product?.Price ?? 0m) * item.Quantity
                     }).ToList(),
                     Subtotal = subtotal,
                     Tax = tax,
@@ -612,7 +614,7 @@ namespace TechXpress.Web.Controllers
 
             var subtotal = cart.Items.Sum(item => (item.Product?.Price ?? 0m) * item.Quantity);
             var tax = subtotal * 0.1m; // 10% tax
-            var shipping = subtotal > 50 ? 0m : 5.99m; // Free shipping over $50
+            var shipping = subtotal > FreeShippingThreshold ? 0m : StandardShippingFee; // Free shipping over 2,500 EGP
             var total = subtotal + tax + shipping;
 
             return new CartSummaryViewModel

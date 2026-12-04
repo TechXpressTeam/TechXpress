@@ -1,4 +1,4 @@
-﻿@model TechXpress.Web.Models.LoginViewModel
+@model TechXpress.Web.Models.LoginViewModel
 @{
     ViewData["Title"] = "Login";
     Layout = null; // We'll create a dedicated layout for auth pages
@@ -276,6 +276,22 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="~/css/customer-auth.css" asp-append-version="true" />
+    <style>
+        :root{--primary:#2563eb;--primary-dark:#1d4ed8;--secondary:#667085;--light:#f4f6f9;--dark:#171717;--success:#187744;--danger:#b42318;--warning:#a15c00}
+        body{min-height:100vh;height:auto;padding:24px;background:#f3f5f8!important;background-image:none!important;color:#171717;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+        body::before{display:none!important}
+        .auth-container{width:min(100%,470px);max-width:470px;margin:auto}
+        .auth-card{border:1px solid #e1e5ec;border-radius:9px;box-shadow:0 12px 32px rgba(24,34,50,.08);animation:none}
+        .auth-logo-icon{background:#2563eb!important}
+        .auth-logo-text,.auth-title,.auth-header h1,.auth-header h2{color:#171717!important}
+        .auth-card input:focus,.auth-card select:focus,.auth-card textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 .2rem rgba(37,99,235,.16)!important}
+        .auth-card button[type=submit],.auth-card .btn-primary{border-color:#2563eb!important;background:#2563eb!important}
+        .auth-card button[type=submit]:hover,.auth-card .btn-primary:hover{border-color:#1d4ed8!important;background:#1d4ed8!important}
+        .auth-card a{color:#1d4ed8}
+        @@media(max-width:520px){body{padding:14px}.auth-card{padding:22px!important}}
+        @@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    </style>
 </head>
 <body>
     <div class="auth-container">
@@ -380,3 +396,5 @@
 
 </body>
 </html>
+
+

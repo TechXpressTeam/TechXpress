@@ -3,9 +3,12 @@ using System.Security.Claims;
 using TechXpress.Services;
 using TechXpress.Services.ProductsService;
 using TechXpress.Services.ShoppingCartsService;
+//mohamed mahmoud
+
 
 namespace TechXpress.Web.Controllers
 {
+
     public class BaseController : Controller
     {
         protected readonly IProductService _productService;

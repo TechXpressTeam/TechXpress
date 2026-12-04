@@ -1,11 +1,11 @@
-﻿@using TechXpress.Data.Models
+@using TechXpress.Data.Models
 @using TechXpress.Web.Extensions
 @model TechXpress.Data.Models.Order
 @{
     ViewData["Title"] = $"Order #{Model.Id} Details";
 }
 
-<div class="container-fluid px-4 py-3">
+<div class="container marketplace-content order-details-page">
     <!-- Order Header -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
         <div class="d-flex align-items-center mb-3 mb-md-0">
@@ -93,9 +93,9 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>@item.Price.ToString("C")</td>
+                                        <td>@item.Price.ToCurrencyString()</td>
                                         <td>@item.Quantity</td>
-                                        <td class="pe-4 text-end fw-bold">@((item.Price * item.Quantity).ToString("C"))</td>
+                                        <td class="pe-4 text-end fw-bold">@((item.Price * item.Quantity).ToCurrencyString())</td>
                                     </tr>
                                 }
                             </tbody>
@@ -288,7 +288,7 @@
                                     @if (Model.Payments?.LastOrDefault() is Payment lastPayment)
                                     {
                                         <p class="mb-0 mt-2">
-                                            Refund Amount: <strong>@lastPayment.Amount.ToString("C")</strong>
+                                            Refund Amount: <strong>@lastPayment.Amount.ToCurrencyString()</strong>
                                         </p>
                                     }
                                 </div>
@@ -311,7 +311,7 @@
               
                     <div class="d-flex justify-content-between fw-bold fs-5">
                         <span>Total</span>
-                        <span>@Model.TotalAmount.ToString("C")</span>
+                        <span>@Model.TotalAmount.ToCurrencyString()</span>
                     </div>
 
                     @* @if (Model.OrderStatus == OrderStatus.Pending) *@

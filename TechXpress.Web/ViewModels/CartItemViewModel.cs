@@ -1,4 +1,4 @@
-﻿using TechXpress.Data.Models;
+using TechXpress.Data.Models;
 
 namespace TechXpress.Web.ViewModels
 {
@@ -10,6 +10,6 @@ namespace TechXpress.Web.ViewModels
         public ProductViewModel Product { get; set; }
 
         //TotalPrice
-        public int TotalPrice {  get; set; }
+        public decimal TotalPrice { get; set; }
     }
 }

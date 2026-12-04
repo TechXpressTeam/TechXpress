@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -34,11 +34,11 @@ namespace TechXpress.Web.Services.Implementations
 
             foreach (var product in viewedProducts)
             {
-                prompt.AppendLine($"- {product.Name} ({product.Category}, ${product.Price}, Rating: {product.Reviews.Average(r => r.Rating)})");
+                prompt.AppendLine($"- {product.Name} ({product.Category}, ج.م {product.Price}, Rating: {product.Reviews.Average(r => r.Rating)})");
             }
 
             prompt.AppendLine("\nProvide recommendations in this format:");
-            prompt.AppendLine("1. [Product Name] - [Brief Reason] (Category: X, Price: $Y)");
+            prompt.AppendLine("1. [Product Name] - [Brief Reason] (Category: X, Price: [amount] ج.م)");
 
             return await GetAIResponse(prompt.ToString());
         }
@@ -51,7 +51,7 @@ namespace TechXpress.Web.Services.Implementations
             {
                 prompt.AppendLine($"Order #{order.Id}:");
                 prompt.AppendLine($"- Items: {order.ItemCount}");
-                prompt.AppendLine($"- Total: ${order.TotalAmount}");
+                prompt.AppendLine($"- Total: ج.م {order.TotalAmount}");
                 prompt.AppendLine($"- Order Date: {order.OrderDate}");
                 prompt.AppendLine();
             }
@@ -123,7 +123,7 @@ namespace TechXpress.Web.Services.Implementations
         {
             var prompt = new StringBuilder($"Create personalized promotion ideas for customer:\n\n");
             prompt.AppendLine($"Name: {customer.FirstName} {customer.LastName}");
-            prompt.AppendLine($"Total Spend: ${orderHistory.Sum(o => o.TotalAmount)}");
+            prompt.AppendLine($"Total Spend: ج.م {orderHistory.Sum(o => o.TotalAmount)}");
             prompt.AppendLine($"Favorite Categories: {GetTopCategories(orderHistory)}");
             prompt.AppendLine("\nSuggest:");
             prompt.AppendLine("- 3 discount offers tailored to their preferences");
@@ -144,7 +144,7 @@ namespace TechXpress.Web.Services.Implementations
 
             foreach (var product in products.Take(5)) // Limit examples
             {
-                prompt.AppendLine($"{product.Name} (Current: ${product.Price})");
+                prompt.AppendLine($"{product.Name} (Current: ج.م {product.Price})");
             }
 
             prompt.AppendLine("\nRecommend:");
@@ -250,14 +250,14 @@ namespace TechXpress.Web.Services.Implementations
 
             prompt.AppendLine($"Time Period: {startDate:d} to {endDate:d}");
             prompt.AppendLine($"Total Orders: {orders.Count}");
-            prompt.AppendLine($"Total Revenue: ${orders.Sum(o => o.TotalAmount):N2}");
+            prompt.AppendLine($"Total Revenue: ج.م {orders.Sum(o => o.TotalAmount):N2}");
 
             // 1. Overview
             prompt.AppendLine("\n1. Overview:");
             var ordersByDay = orders
                 .GroupBy(o => o.OrderDate.Date)
                 .OrderBy(g => g.Key)
-                .Select(g => $"{g.Key:MMM dd}: {g.Count()} orders, ${g.Sum(o => o.TotalAmount):N2} revenue");
+                .Select(g => $"{g.Key:MMM dd}: {g.Count()} orders, ج.م {g.Sum(o => o.TotalAmount):N2} revenue");
             prompt.AppendLine("- Daily Sales Trend:\n" + string.Join("\n", ordersByDay));
 
             // 2. Product Performance
@@ -276,15 +276,15 @@ namespace TechXpress.Web.Services.Implementations
             prompt.AppendLine("\n2. Product Performance:");
             prompt.AppendLine("- Top 5 Products by Revenue:");
             foreach (var p in productGroups.Take(5))
-                prompt.AppendLine($"  {p.Product} - ${p.Revenue:N2}");
+                prompt.AppendLine($"  {p.Product} - ج.م {p.Revenue:N2}");
 
             prompt.AppendLine("- Top 5 Products by Quantity:");
             foreach (var p in productGroups.OrderByDescending(p => p.Quantity).Take(5))
                 prompt.AppendLine($"  {p.Product} - {p.Quantity} units");
 
-            prompt.AppendLine("- Underperforming Products (Revenue < $100):");
-            foreach (var p in productGroups.Where(p => p.Revenue < 100))
-                prompt.AppendLine($"  {p.Product} - ${p.Revenue:N2}");
+            prompt.AppendLine("- Underperforming Products (Revenue < 5,000 ج.م):");
+            foreach (var p in productGroups.Where(p => p.Revenue < 5000))
+                prompt.AppendLine($"  {p.Product} - ج.م {p.Revenue:N2}");
 
             // 3. Customer Insights
             var customerGroups = orders.GroupBy(o => o.UserId);
@@ -294,7 +294,7 @@ namespace TechXpress.Web.Services.Implementations
             prompt.AppendLine("\n3. Customer Insights:");
             prompt.AppendLine($"- Unique Customers: {customerGroups.Count()}");
             prompt.AppendLine($"- Repeat Customer Rate: {(repeatCustomers * 100.0 / customerGroups.Count()):N2}%");
-            prompt.AppendLine($"- Average Order Value: ${averageOrderValue:N2}");
+            prompt.AppendLine($"- Average Order Value: ج.م {averageOrderValue:N2}");
 
             // 4. Recommendations (still left for AI to analyze based on data above)
             prompt.AppendLine("\n4. Recommendations:");
@@ -320,7 +320,7 @@ namespace TechXpress.Web.Services.Implementations
         {
             var prompt = new StringBuilder("Generate an inventory analysis report with these sections:\n\n");
             prompt.AppendLine($"Total Products: {products.Count}");
-            prompt.AppendLine($"Total Inventory Value: ${products.Sum(p => p.Price * p.StockQuantity):N2}");
+            prompt.AppendLine($"Total Inventory Value: ج.م {products.Sum(p => p.Price * p.StockQuantity):N2}");
 
             prompt.AppendLine("\n1. Stock Status:");
             prompt.AppendLine("- Products running low (below reorder threshold)");

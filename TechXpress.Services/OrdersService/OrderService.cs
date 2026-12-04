@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -173,7 +173,7 @@ namespace TechXpress.Services.OrdersService
         //    // 2. Calculate the total price, tax, and shipping (as per your logic)
         //    decimal subtotal = items.Sum(item => item.Price * item.Quantity);
         //    decimal taxAmount = subtotal * 0.1m; // Example: 10% tax
-        //    decimal shippingFee = subtotal > 50 ? 0m : 5.99m; // Free shipping for orders above $50
+        //    decimal shippingFee = subtotal > 2500m ? 0m : 299.50m; // Free shipping for orders above 2,500 EGP
         //    decimal totalAmount = subtotal + taxAmount + shippingFee;
 
         //    // 3. Create the order object

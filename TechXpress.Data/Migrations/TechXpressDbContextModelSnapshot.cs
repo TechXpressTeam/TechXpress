@@ -657,13 +657,13 @@ namespace TechXpress.Data.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("UserId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("UserId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
 
                     b.ToTable("ShoppingCarts");
                 });
@@ -850,8 +850,7 @@ namespace TechXpress.Data.Migrations
                     b.HasOne("TechXpress.Data.Models.ApplicationUser", "User")
                         .WithOne("ShoppingCart")
                         .HasForeignKey("TechXpress.Data.Models.ShoppingCart", "UserId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("User");
                 });

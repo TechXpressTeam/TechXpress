@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq.Expressions;
 using System.Security.Claims;
@@ -39,7 +39,8 @@ namespace TechXpress.Web.Controllers
             string searchTerm,
             string sortOrder,
             decimal? minPrice,
-            decimal? maxPrice)
+            decimal? maxPrice,
+            bool inStock = false)
         {
             int pageNumber = page ?? 1;
 
@@ -48,9 +49,11 @@ namespace TechXpress.Web.Controllers
                 (categoryId == null || p.CategoryId == categoryId) &&
                 (string.IsNullOrEmpty(searchTerm) ||
                  p.Name.Contains(searchTerm) ||
-                 p.Description.Contains(searchTerm)) &&
+                 p.Description.Contains(searchTerm) ||
+                 (p.Category != null && p.Category.Name.Contains(searchTerm))) &&
                 (!minPrice.HasValue || p.Price >= minPrice.Value) &&
-                (!maxPrice.HasValue || p.Price <= maxPrice.Value);
+                (!maxPrice.HasValue || p.Price <= maxPrice.Value) &&
+                (!inStock || p.StockQuantity > 0);
 
             // Determine sorting
             Func<IQueryable<Data.Models.ProductViewModel>, IOrderedQueryable<Data.Models.ProductViewModel>> orderBy = null;
@@ -96,6 +99,7 @@ namespace TechXpress.Web.Controllers
                 SortOrder = sortOrder,
                 MinPrice = minPrice,
                 MaxPrice = maxPrice,
+                InStock = inStock,
                 RecommendedProducts = recommendedProducts,
                 CartItemCount = await GetCartItemCountAsync()
             };
@@ -266,3 +270,5 @@ namespace TechXpress.Web.Controllers
         }
     }
 }
+
+

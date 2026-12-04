@@ -1,9 +1,9 @@
-﻿@model TechXpress.Data.Models.Order
+@model TechXpress.Data.Models.Order
 @{
     ViewData["Title"] = "Order Confirmation";
 }
 
-<div class="container text-center py-5">
+<div class="container marketplace-content order-confirmation-page text-center">
     <div class="confirmation-icon mb-4">
         <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
     </div>
@@ -23,13 +23,13 @@
             </div>
             <div class="d-flex justify-content-between mb-2">
                 <span>Total:</span>
-                <span>@Model.TotalAmount.ToString("C")</span>
+                <span>@Model.TotalAmount.ToCurrencyString()</span>
             </div>
         </div>
     </div>
 
     <div class="d-flex justify-content-center gap-3">
-        <a href="@Url.Action("Details", "Order", new { id = Model.Id })" class="btn btn-primary">
+        <a href="@Url.Action("Details", "Orders", new { id = Model.Id })" class="btn btn-primary">
             View Order Details
         </a>
         <a href="@Url.Action("Index", "Products")" class="btn btn-outline-secondary">
@@ -70,3 +70,4 @@
         </div>
     </div>
 </div>
+

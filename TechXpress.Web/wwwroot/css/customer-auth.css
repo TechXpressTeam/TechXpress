@@ -1,0 +1,48 @@
+/* Shared customer authentication surface; kept separate from Admin styling. */
+html:has(.auth-container), body:has(.auth-container) { min-height: 100%; }
+body:has(.auth-container) {
+    height: auto !important;
+    min-height: 100vh;
+    padding: 44px 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5 !important;
+    background-image: none !important;
+    color: #171717;
+    font-family: Inter, Manrope, "Segoe UI", system-ui, sans-serif !important;
+}
+body:has(.auth-container)::before { display: none !important; }
+.auth-container { width: 100%; max-width: 480px !important; margin: auto !important; padding: 0 20px !important; }
+.auth-card {
+    padding: 38px !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 48px rgba(23, 23, 23, .08) !important;
+    animation: none !important;
+}
+.auth-header { margin-bottom: 25px !important; }
+.auth-logo { justify-content: flex-start !important; margin-bottom: 24px !important; }
+.auth-logo-icon { width: 38px !important; height: 38px !important; margin-inline-end: 11px !important; margin-right: 11px !important; border-radius: 9px !important; background: #171717 !important; box-shadow: none !important; }
+.auth-logo-icon i { color: #fff !important; font-size: 17px !important; }
+.auth-logo-text { color: #171717 !important; font-size: 21px !important; letter-spacing: -.5px !important; }
+.auth-title { margin-bottom: 5px !important; color: #171717 !important; font-size: 25px !important; font-weight: 720 !important; text-align: left !important; }
+.auth-subtitle { color: #6b7280 !important; text-align: left !important; }
+.auth-card .form-group { margin-bottom: 17px !important; }
+.auth-card .form-label { margin-bottom: 7px !important; color: #292929 !important; font-size: 13px !important; font-weight: 650 !important; }
+.auth-card .form-control { min-height: 45px; padding: 10px 12px !important; border: 1px solid #d1d5db !important; border-radius: 8px !important; color: #171717 !important; background: #fff !important; box-shadow: none !important; }
+.auth-card .form-control:focus { border-color: #2563eb !important; box-shadow: 0 0 0 3px rgba(37,99,235,.14) !important; }
+.auth-card .btn-auth { min-height: 46px; margin: 10px 0 14px !important; border: 0; border-radius: 8px !important; color: #fff !important; background: #2563eb !important; box-shadow: none !important; font-size: 14px !important; }
+.auth-card .btn-auth:hover { background: #1d4ed8 !important; transform: translateY(-1px); }
+.auth-card .auth-footer { margin-top: 15px !important; color: #6b7280 !important; font-size: 13px !important; }
+.auth-card a { color: #2563eb !important; }
+.auth-card .validation-summary-errors { padding: 12px !important; border: 1px solid #fecaca !important; border-left: 3px solid #dc2626 !important; border-radius: 8px !important; color: #b91c1c !important; background: #fef2f2 !important; }
+.theme-toggle { top: 18px !important; inset-inline-end: 18px !important; width: 40px !important; height: 40px !important; color: #171717; background: #fff !important; border: 1px solid #e5e7eb !important; box-shadow: none !important; }
+.language-selector { display: none !important; }
+@media (max-width: 576px) {
+    body:has(.auth-container) { padding: 20px 0; align-items: flex-start; }
+    .auth-container { padding-inline: 16px !important; }
+    .auth-card { padding: 27px 23px !important; }
+    .auth-title { font-size: 22px !important; }
+}

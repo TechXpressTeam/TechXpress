@@ -11,7 +11,7 @@ namespace TechXpress.Web.ViewModels
         [Required]
         public int ProductId { get; set; }
         public ProductViewModel? Product { get; set; }
-
+        q
         [Required]
         public string UserId { get; set; }
         public ApplicationUser? User { get; set; }

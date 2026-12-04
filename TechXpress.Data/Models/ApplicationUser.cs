@@ -21,7 +21,7 @@ namespace TechXpress.Data.Models
 
         // Navigation property for orders
         public virtual ICollection<Order>? Orders { get; set; } = new List<Order>();
-        public virtual ShoppingCart? ShoppingCart { get; set; } = new ShoppingCart();
+        public virtual ShoppingCart? ShoppingCart { get; set; }
 
         public virtual ICollection<Review>? Reviews { get; set; } = new List<Review>();
 

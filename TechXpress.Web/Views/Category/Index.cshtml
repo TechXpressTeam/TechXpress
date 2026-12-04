@@ -1,83 +1,29 @@
-﻿<!-- Views/Category/Index.cshtml -->
 @model CategoryListViewModel
-
 @{
-    ViewData["Title"] = "All Categories";
-  
-
+    ViewData["Title"] = "Shop by category";
 }
-
-    <!-- Breadcrumbs -->
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="/"><i class="fas fa-home"></i> Home</a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">
-               Categories
-            </li>
-        </ol>
-    </nav>
-
-<div class="container mt-4">
-
-
-    
-    <h1 class="mb-4">@ViewData["Title"]</h1>
-
-    <div class="row">
-        @foreach (var category in Model.Categories)
-        {
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="@category.ImageUrl" class="card-img-top" alt="@category.Name">
-                    <div class="card-body">
-                        <h5 class="card-title">@category.Name</h5>
-                        <p class="card-text">@category.Description</p>
-                        <a href="@Url.Action("Details", new { slug = category.Slug })"
-                           class="btn btn-primary">
-                            View Products (@category.ProductCount)
-                        </a>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-
-    <div class="row">
-        <div class="col">
-            @{
-                var prevDisabled = !Model.Categories.HasPreviousPage ? "disabled" : "";
-                var nextDisabled = !Model.Categories.HasNextPage ? "disabled" : "";
+<div class="container marketplace-content category-index-page">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li><li class="breadcrumb-item active" aria-current="page">Categories</li></ol></nav>
+    <header class="catalog-heading"><div><h1>Shop by category</h1><p>@Model.TotalCount categories to help you find what you need</p></div><a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index">Browse all products</a></header>
+    @if (Model.Categories?.Any() == true)
+    {
+        <div class="market-category-directory">
+            @foreach (var category in Model.Categories)
+            {
+                <article class="market-category-card">
+                    <a class="market-category-card-image" asp-controller="Category" asp-action="Details" asp-route-slug="@category.Slug">
+                        @if (!string.IsNullOrWhiteSpace(category.ImageUrl)) { <img src="@category.ImageUrl" alt="" loading="lazy" /> }
+                        else { <span class="market-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span> }
+                    </a>
+                    <div><h2><a asp-controller="Category" asp-action="Details" asp-route-slug="@category.Slug">@category.Name</a></h2><p>@(string.IsNullOrWhiteSpace(category.Description) ? "Explore products in this category." : category.Description)</p><a class="market-category-card-link" asp-controller="Category" asp-action="Details" asp-route-slug="@category.Slug">Browse @category.ProductCount products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+                </article>
             }
-
-            <nav aria-label="Category pagination">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item @prevDisabled">
-                        <a class="page-link"
-                           href="@Url.Action("Index", new { page = Model.Categories.PageIndex - 1 })">
-                            Previous
-                        </a>
-                    </li>
-
-                    @for (var i = 1; i <= Model.Categories.TotalPages; i++)
-                    {
-                        <li class="page-item @(i == Model.Categories.PageIndex ? "active" : "")">
-                            <a class="page-link"
-                               href="@Url.Action("Index", new { page = i })">
-                                @i
-                            </a>
-                        </li>
-                    }
-
-                    <li class="page-item @nextDisabled">
-                        <a class="page-link"
-                           href="@Url.Action("Index", new { page = Model.Categories.PageIndex + 1 })">
-                            Next
-                        </a>
-                    </li>
-                </ul>
-            </nav>
         </div>
-    </div>
+        <nav class="catalog-pagination" aria-label="Category pages"><ul class="pagination justify-content-center">
+            @if (Model.Categories.HasPreviousPage) { <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="@(Model.Categories.PageIndex - 1)">Previous</a></li> }
+            <li class="page-item disabled"><span class="page-link">Page @Model.Categories.PageIndex of @Model.Categories.TotalPages</span></li>
+            @if (Model.Categories.HasNextPage) { <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="@(Model.Categories.PageIndex + 1)">Next</a></li> }
+        </ul></nav>
+    }
+    else { <div class="market-empty-inline">No categories are available yet. <a asp-controller="Products" asp-action="Index">Browse all products</a>.</div> }
 </div>

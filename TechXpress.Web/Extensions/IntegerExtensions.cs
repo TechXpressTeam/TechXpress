@@ -1,10 +1,12 @@
-﻿namespace TechXpress.Web.Extensions
+using System.Globalization;
+
+namespace TechXpress.Web.Extensions
 {
     public static class IntegerExtensions
     {
         public static string ToCurrencyString(this int amount)
         {
-            return amount.ToString("C2"); // "$1.00" format depending on culture
+            return amount.ToString("N2", CultureInfo.InvariantCulture) + " ج.م";
         }
     }
 }
